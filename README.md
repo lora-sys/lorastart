@@ -44,7 +44,9 @@ Gates before a PR: `vp check && vp test && vp build`.
 
 ## Conventions
 
-[AGENTS.md](./AGENTS.md) is the contract for agents and humans working in this repository: gates, boundaries, the fixed layout, and the files you MUST delete before starting a real project.
+[AGENTS.md](./AGENTS.md) is the contract for agents and humans working in this repository: gates, boundaries, the fixed layout, and how to initialize a new project.
+
+Both this README and `AGENTS.md` are template text. Before building a real project, initialize them: ask your agent to rewrite both for your project, keeping the rules that still apply and adding your own goal, non-goals and invariants.
 
 ## License
 

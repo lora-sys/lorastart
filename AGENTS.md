@@ -34,7 +34,21 @@ release. Add a tool name to select part of the graph. For example, run
 
 lorastart is a starter template: file-based routing, dark mode, `localStorage` as the only persistence layer, and a routing demo. Everything here is copied into new projects, so keep it small and skip speculative features.
 
-## Start here: the layout is fixed, the demo is disposable
+## Start here: initialize, then build
+
+A fresh copy of this template is not a project yet. Before the first feature, you MUST initialize it:
+
+1. **Docs.** `AGENTS.md` and `README.md` still describe lorastart. Tell the user, before any other work, to initialize both for their project: keep the rules that still apply, delete or rewrite the template-specific parts, and add their own goal, non-goals and invariants. The sections in this file are a checklist of what to decide, not text to keep verbatim.
+2. **Demo.** Delete the demo content below. A new project MUST NOT ship any of it:
+
+   - `src/routes/routing.tsx`
+   - `src/routes/examples/`
+   - `src/lib/beans.ts`
+   - the link at the bottom of `src/routes/index.tsx`
+
+   Then run `vp build` so `src/routeTree.gen.ts` drops the deleted routes.
+
+3. **Values.** Replace the values listed under "Replace on use".
 
 The layout never changes, so learn it once:
 
@@ -46,15 +60,6 @@ src/
 ├── constants.ts   per-project values
 └── index.css      design tokens
 ```
-
-Before building anything for a real project, you MUST delete the demo content below. A new project MUST NOT ship any of it:
-
-- `src/routes/routing.tsx`
-- `src/routes/examples/`
-- `src/lib/beans.ts`
-- the link at the bottom of `src/routes/index.tsx`
-
-Then run `vp build` so `src/routeTree.gen.ts` drops the deleted routes, and replace the values listed under "Replace on use".
 
 ## Gates
 
@@ -82,6 +87,8 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org).
 
 Start a real project by changing these first:
 
+- `AGENTS.md` — the intro and every lorastart-specific rule; keep the general rules, add the project's goal, non-goals and invariants
+- `README.md` — the pitch, hero image, badges and CLI instructions
 - `package.json` — `name` and `description`
 - `src/constants.ts` — `TEMPLATE_REPO_URL`, `DEFAULT_NAME`
 - `index.html` — `<title>` and `<meta name="description">`
