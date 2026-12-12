@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist Variable", "Noto Sans SC Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono Variable", "Noto Sans SC Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+}
+
+:root {
+  color-scheme: light;
+  --canvas: oklch(98.5% 0 0);
+  --surface: oklch(100% 0 0);
+  --ink: oklch(21% 0 0);
+  --muted: oklch(54% 0 0);
+  --line: oklch(88% 0 0);
+  --accent: oklch(52% 0.19 268);
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: oklch(15% 0 0);
+  --surface: oklch(20% 0 0);
+  --ink: oklch(96% 0 0);
+  --muted: oklch(66% 0 0);
+  --line: oklch(30% 0 0);
+  --accent: oklch(74% 0.15 268);
+}
+
+@layer base {
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--accent) 24%, transparent);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* 不放进 layer：utility 里的 transition-colors 会带上 outline-color，
+   焦点环会从文字颜色渐变过来，而不是立刻出现。 */
+:focus-visible {
+  transition-property: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+  }
+}
