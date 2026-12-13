@@ -21,15 +21,15 @@
 
 ## What's inside
 
-|                 |                                                                                                             |
-| --------------- | ----------------------------------------------------------------------------------------------------------- |
-| Toolchain       | [Vite+](https://viteplus.dev) — Vite 8 / Rolldown, Oxlint, Oxfmt, Vitest, one `vite.config.ts`              |
-| UI              | React 19, Tailwind CSS v4 with semantic tokens, Geist Sans + Geist Mono + Noto Sans SC                      |
-| Routing         | TanStack Router, file-based (`src/routes/`)                                                                 |
-| Routing demo    | `/routing` explains the conventions, `/examples` is a live layout + list + `$id` example to copy or delete  |
-| Icons           | [unplugin-icons](https://github.com/unplugin/unplugin-icons) over Iconify collections (`~icons/lucide/sun`) |
-| State           | React state persisted to `localStorage` through `src/lib/storage.ts`                                        |
-| Package manager | bun                                                                                                         |
+|                 |                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------ |
+| Toolchain       | [Vite+](https://viteplus.dev) — Vite 8 / Rolldown, Oxlint, Oxfmt, Vitest, one `vite.config.ts`               |
+| UI              | React 19, Tailwind CSS v4 with semantic tokens, Geist Variable + Geist Mono Variable + Noto Sans SC Variable |
+| Routing         | TanStack Router, file-based (`src/routes/`)                                                                  |
+| Routing demo    | `/routing` explains the conventions, `/examples` is a live layout + list + `$id` example to copy or delete   |
+| Icons           | [unplugin-icons](https://github.com/unplugin/unplugin-icons) over Iconify collections (`~icons/lucide/sun`)  |
+| State           | React state persisted to `localStorage` through `src/lib/storage.ts`                                         |
+| Package manager | bun                                                                                                          |
 
 ## Getting started
 
@@ -38,15 +38,11 @@ vp install
 vp dev
 ```
 
-No global `vp` on the machine? Run `bun install`, then use `bunx vp dev`, `bunx vp check`, `bunx vp test` and `bunx vp build`.
-
-Gates before a PR: `vp check && vp test && vp build`.
+Gates before a PR and the no-global-`vp` fallback: [AGENTS.md](./AGENTS.md#gates).
 
 ## Conventions
 
-[AGENTS.md](./AGENTS.md) is the contract for agents and humans working in this repository: gates, boundaries, the fixed layout, and how to initialize a new project.
-
-Both this README and `AGENTS.md` are template text. Before building a real project, initialize them: ask your agent to rewrite both for your project, keeping the rules that still apply and adding your own goal, non-goals and invariants.
+[AGENTS.md](./AGENTS.md) is the contract for agents and humans working in this repository: gates, boundaries, the fixed layout, and how to initialize this template for a real project.
 
 ## License
 

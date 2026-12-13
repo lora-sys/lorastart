@@ -32,7 +32,7 @@ release. Add a tool name to select part of the graph. For example, run
 
 # Project rules
 
-lorastart is a starter template: file-based routing, dark mode, `localStorage` as the only persistence layer, and a routing demo. Everything here is copied into new projects, so keep it small and skip speculative features.
+lorastart is a starter template for Vite+ and React; `README.md` describes what it ships. Everything here is copied into new projects, so the template MUST stay small and skip speculative features.
 
 ## Start here: initialize, then build
 
@@ -67,20 +67,21 @@ Before a PR, all gates MUST pass:
 
 `vp check && vp test && vp build`
 
-Without the global Vite+ CLI on the machine, install dependencies with `bun install`, then run the gates as `bunx vp check`, `bunx vp test` and `bunx vp build`: `bunx vp` resolves the project's local `vite-plus` once dependencies exist. `bunx vp install` does not work; Vite+ rejects it.
+Without the global Vite+ CLI on the machine, install dependencies with `bun install`, then prefix commands with `bunx` (`bunx vp dev`, `bunx vp check`, `bunx vp test`, `bunx vp build`): `bunx vp` resolves the project's local `vite-plus` once dependencies exist. `bunx vp install` does not work; Vite+ rejects it.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org).
 
 ## Rules that apply everywhere
 
 - **MUST**, **MUST NOT**, **SHOULD** and **MAY** use RFC 2119 meanings. They mark real invariants, not house style.
-- The toolchain is Vite+ alone. Do not add ESLint, Prettier, Vitest, husky or a second package manager; `vp check`, `vp test` and `vp build` already cover formatting, linting, type checking, tests and the build.
+- The toolchain MUST stay Vite+ alone: do not add ESLint, Prettier, Vitest, husky or a second package manager. `vp check`, `vp test` and `vp build` already cover formatting, linting, type checking, tests and the build.
 - Routes MUST be created with `createFileRoute` inside `src/routes/`. `src/routeTree.gen.ts` is generated: never edit it by hand, and keep it committed so a fresh clone type-checks.
 - Browser persistence MUST go through `src/lib/storage.ts`. Components MUST NOT touch `localStorage` directly.
 - Colours MUST come from the semantic tokens in `src/index.css` (`canvas`, `surface`, `ink`, `muted`, `line`, `accent`). Do not hardcode colour values.
-- Fonts MUST stay the two stacks in `src/index.css`: Geist Variable for Latin and `Noto Sans SC Variable` for Chinese. Do not add a second CJK font.
+- Fonts MUST stay the two stacks in `src/index.css`: Geist Variable and Geist Mono Variable for Latin, `Noto Sans SC Variable` for Chinese. Do not add a second CJK font.
 - Icons MUST be imported as `~icons/<collection>/<name>` from an installed `@iconify-json/<collection>` package. Do not hand-write SVG paths and do not add a second icon library.
 - The theme storage key appears twice, in `src/lib/storage.ts` and in the pre-paint script in `index.html`. The two MUST stay identical; `src/lib/theme.test.ts` fails when they drift.
+- Local links in `README.md` and `AGENTS.md` MUST resolve, and `.github/workflows/ci.yml` MUST run exactly the gate command above. The `docs-check` plugin in `vite.config.ts` fails `vp build` when either drifts.
 - New dependencies SHOULD be justified in the PR description. A template earns its keep by staying small.
 
 ## Replace on use
